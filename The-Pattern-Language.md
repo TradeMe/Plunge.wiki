@@ -1,5 +1,3 @@
-## The Pattern Language
-
 ### Simple matching
 
 When defining a pattern, you may want to match certain groups of the path and extract the information found within to use for routing the user to specific places. As an example, let's take the URL `https://plunge.example.com/submarines/12345/buy` from the README. Here, all our the app cares about is that the link represents the submarine purchase flow, and the ID of the vessel we want to buy. We know from our pattern matching that this link represents the purchase flow, so all we need to capture is the part of the path which represents the ID (in this case, `12345`). We might define our pattern as such:
