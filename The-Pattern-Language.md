@@ -9,7 +9,9 @@ pattern("/submarines/{id}/buy") { /* Launch purchase flow */ }
 Here we're matching on a group using the curly brace syntax `{..}`. This will extract the ID path segment and label it as `id`. We can now use this extracted group in our handler:
 
 ```kotlin
-pattern("/submarines/{id}/buy") { result -> router.launchPurchaseFlow(id = result.params["id"]) }
+pattern("/submarines/{id}/buy") { 
+  result -> router.launchPurchaseFlow(id = result.params["id"])
+}
 ```
 
 Easy!
