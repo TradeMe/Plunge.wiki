@@ -1,5 +1,3 @@
-# Plunge
-
 Plunge is intended to simplify the matching of URLs to callbacks when a deep link is accepted
 by the application. This module defines a new domain-specific way of matching URLS, and extracting useful
 information required to link the user to the right place. 
