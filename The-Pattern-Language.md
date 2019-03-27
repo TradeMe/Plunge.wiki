@@ -18,7 +18,7 @@ Easy!
 
 ### Matching with flags
 
-This pattern may be catching too much, however. Imagine we had a page on our site for getting help with purchasing a submarine: `https://plunge.example.com/submarines/help/buy`. We know an ID should only ever be numeric, but our pattern still catches this path (see [the Testing guide](Testing) for how you can set up a test to ensure this link is not caught).
+This pattern may be catching too much, however. Imagine we had a page on our site for getting help with purchasing a submarine: `https://plunge.example.com/submarines/help/buy`. We know an ID should only ever be numeric, but our pattern still catches this path (see [the Testing guide](Testing#using-plunge-gradle-plugin-for-testing-your-intent-filters) for how you can set up a test to ensure this link is not caught).
 
 To prevent this issue, we can add _flags_ to our pattern to specify which type of characters we should match on. Our above example now becomes this:
 
