@@ -53,7 +53,7 @@ class PlungeExampleTests {
   }
 
   val linkHandler = DeepLinkHandler.withSchemeHandlers(
-    PlungeExampleSchemeHandler(this)
+    PlungeExampleSchemeHandler(Mockito.mock(DeepLinkRouter::class.java))
   )
 
   @ParameterizedRobolectricTestRunner.Parameter(0)
@@ -64,7 +64,7 @@ class PlungeExampleTests {
 }
 ```
 
-You can essentially take this example and plug it directly into your project, and just replace the `pathToTests` and `linkHandler` with your own test path and `DeepLinkHandler` respectively. But let's break down what's going on here anyway. There are 3 main components:
+You can essentially take this example and plug it directly into your project, and just replace the `pathToTests` and `linkHandler` with your own test path and `DeepLinkRouter` respectively (note that the example also depends on [Mockito](https://github.com/mockito/mockito) – if you're not using Mockito in your project, you can instantiate a stub object here instead). But let's break down what's going on here anyway. There are 3 main components:
 
 1. The `parameters()` function: a static function annotated with `@ParameterizedRobolectricTestRunner.Parameters` allows the Robolectric test runner to build up the test cases. The provided `PlungeTestRunner` class has a static function called `testCases` which processes all the JSON files and returns the collection of test cases in the format the Robolectric test runner expects. You can change the value of `name` attribute of the `Parameters` annotation, but note that there is only one object (a `PlungeTestCase`) in the test case parameters (i.e. only `{0}` is available to be used). See this [section from the JUnit wiki](https://github.com/junit-team/junit4/wiki/parameterized-tests#identify-individual-test-cases) for more info.
 2. The `testCase` field: a field of type `PlungeTestCase`, annotated with `@ParameterizedRobolectricTestRunner.Parameter(0)`. This is the field which holds each test case for the parameterized test case to execute against.
